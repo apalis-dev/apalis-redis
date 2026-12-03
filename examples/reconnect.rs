@@ -4,9 +4,9 @@
 //! with `should_restart` brings it back, and `before_start` runs before every
 //! (re)start. The connection is a `ConnectionManager`, which reconnects in the
 //! background, so `before_start` waits for that: it sends `PING` until Redis
-//! answers, backing off between tries. Once Redis is back it can still turn the
-//! worker away for a short while (its previous registration hasn't timed out),
-//! so repeated restarts also back off instead of retrying in a tight loop.
+//! answers, backing off between tries, and gives up with an error after 30 s.
+//! Each restart uses a new worker name: Redis keeps the previous worker
+//! registered for a while and would turn away a new one with the same name.
 //!
 //! Run it, then restart Redis (e.g. `docker restart <redis>`) while it works:
 //!   REDIS_URL=redis://127.0.0.1:6379 cargo run --example reconnect
@@ -41,35 +41,44 @@ async fn main() {
 
     Monitor::new()
         .register(move |restarts| {
-            let ping_conn = conn.clone();
-            let backend = RedisStorage::new(conn.clone()).before_start(move |_| {
-                let mut conn = ping_conn.clone();
+            let backend = RedisStorage::new(conn.clone()).before_start(move |b| {
+                let mut conn = b.get_connection().clone();
                 async move {
                     // A command on a ConnectionManager awaits any reconnect in progress.
                     // If the first PING finds the connection dead, it errors and starts
                     // a reconnect in the background; the next try waits for it.
-                    let mut wait_ms = 100;
-                    loop {
-                        let res: redis::RedisResult<String> =
-                            redis::cmd("PING").query_async(&mut conn).await;
-                        if res.is_ok() {
-                            break;
+                    let wait_for_redis = async {
+                        let mut wait_ms = 100;
+                        loop {
+                            let res: redis::RedisResult<String> =
+                                redis::cmd("PING").query_async(&mut conn).await;
+                            if res.is_ok() {
+                                return;
+                            }
+                            // 100 ms, 200 ms, 400 ms ... capped at 5 s.
+                            tokio::time::sleep(Duration::from_millis(wait_ms)).await;
+                            wait_ms = (wait_ms * 2).min(5_000);
                         }
-                        // 100 ms, 200 ms, 400 ms ... capped at 5 s.
-                        tokio::time::sleep(Duration::from_millis(wait_ms)).await;
-                        wait_ms = (wait_ms * 2).min(5_000);
-                    }
-                    // Redis is up, but it may still hold this worker's previous
-                    // registration and refuse the restart until that times out.
-                    // Back off on repeated restarts so the Monitor doesn't spin.
-                    if restarts > 0 {
-                        let ms = (100u64 << (restarts - 1).min(16)).min(5_000);
-                        tokio::time::sleep(Duration::from_millis(ms)).await;
-                    }
-                    Ok(())
+                    };
+                    // Give up after MAX_WAIT and return an error, so the failure is
+                    // reported instead of waiting forever. A single PING can block
+                    // while the ConnectionManager retries, so bound the whole wait.
+                    const MAX_WAIT: Duration = Duration::from_secs(30);
+                    tokio::time::timeout(MAX_WAIT, wait_for_redis)
+                        .await
+                        .map_err(|_| {
+                            eprintln!("redis still unreachable after {MAX_WAIT:?}");
+                            redis::RedisError::from(std::io::Error::new(
+                                std::io::ErrorKind::TimedOut,
+                                "redis still unreachable",
+                            ))
+                            .into()
+                        })
                 }
             });
-            WorkerBuilder::new("reconnect-worker")
+            // A new name per restart: Redis keeps the previous worker registered until
+            // it times out and turns away a new worker with the same name.
+            WorkerBuilder::new(format!("reconnect-worker-{restarts}"))
                 .backend(backend)
                 .build(task)
         })
