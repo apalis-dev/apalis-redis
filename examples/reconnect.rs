@@ -7,6 +7,9 @@
 //! answers, backing off between tries, and gives up with an error after 30 s.
 //! Each restart uses a new worker name: Redis keeps the previous worker
 //! registered for a while and would turn away a new one with the same name.
+//! Jobs the old worker had in flight are re-queued by a live worker once the
+//! old one counts as orphaned (`heartbeat_interval` x `missed_heartbeats`,
+//! 5 minutes by default), so lower those if that is too slow for you.
 //!
 //! Run it, then restart Redis (e.g. `docker restart <redis>`) while it works:
 //!   REDIS_URL=redis://127.0.0.1:6379 cargo run --example reconnect
