@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- *deps(deps)*: bump apalis-workflow from 1.2.0 to 1.3.0 ([#130](https://github.com/apalis-dev/apalis-redis/pull/130))
 - *deps(deps)*: bump apalis from 1.2.0 to 1.3.0 ([#129](https://github.com/apalis-dev/apalis-redis/pull/129))
 - *deps(deps)*: bump redis from 1.8.2 to 1.8.3 ([#125](https://github.com/apalis-dev/apalis-redis/pull/125))
 - *deps(deps)*: bump apalis-codec from 1.2.0 to 1.3.0 ([#124](https://github.com/apalis-dev/apalis-redis/pull/124))
+- 
 ## [1.2.0](https://github.com/apalis-dev/apalis-redis/releases/tag/v1.2.0)
 
 - *deps(deps)*: bump apalis-core from 1.1.1 to 1.2.0 ([#123](https://github.com/apalis-dev/apalis-redis/pull/123))
