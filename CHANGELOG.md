@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0](https://github.com/apalis-dev/apalis-redis/releases/tag/v1.4.0)
+
 - *deps(deps)*: bump serde_json from 1.0.154 to 1.0.157 ([#132](https://github.com/apalis-dev/apalis-redis/pull/132))
 - *deps(deps)*: bump serde from 1.0.229 to 1.0.230 ([#133](https://github.com/apalis-dev/apalis-redis/pull/133))
 
