@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- *deps(deps)*: bump tracing from 0.1.44 to 0.1.45 ([#137](https://github.com/apalis-dev/apalis-redis/pull/137))
 - *deps(deps)*: bump tracing-subscriber from 0.3.23 to 0.3.24 ([#138](https://github.com/apalis-dev/apalis-redis/pull/138))
 ## [1.4.0](https://github.com/apalis-dev/apalis-redis/releases/tag/v1.4.0)
 
