@@ -12,15 +12,15 @@ version = "1.1.5"
 criteria = "safe-to-run"
 
 [[exemptions.apalis]]
-version = "1.4.0"
+version = "1.5.0"
 criteria = "safe-to-run"
 
 [[exemptions.apalis-codec]]
-version = "1.4.0"
+version = "1.5.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.apalis-core]]
-version = "1.4.0"
+version = "1.5.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.apalis-redis]]
@@ -28,7 +28,7 @@ version = "1.0.0-rc.1"
 criteria = "safe-to-deploy"
 
 [[exemptions.apalis-workflow]]
-version = "1.4.0"
+version = "1.5.0"
 criteria = "safe-to-run"
 
 [[exemptions.arc-swap]]
@@ -52,7 +52,7 @@ version = "2.3.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.async-io]]
-version = "2.6.0"
+version = "2.7.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.async-lock]]
@@ -80,11 +80,11 @@ version = "1.1.2"
 criteria = "safe-to-deploy"
 
 [[exemptions.autocfg]]
-version = "1.5.1"
+version = "1.5.2"
 criteria = "safe-to-deploy"
 
 [[exemptions.backon]]
-version = "1.7.0"
+version = "1.7.1"
 criteria = "safe-to-deploy"
 
 [[exemptions.bincode]]
@@ -292,7 +292,7 @@ version = "1.5.1"
 criteria = "safe-to-run"
 
 [[exemptions.libc]]
-version = "0.2.191"
+version = "0.2.192"
 criteria = "safe-to-deploy"
 
 [[exemptions.linux-raw-sys]]
@@ -472,7 +472,7 @@ version = "0.4.12"
 criteria = "safe-to-deploy"
 
 [[exemptions.smallvec]]
-version = "1.16.6"
+version = "1.16.7"
 criteria = "safe-to-deploy"
 
 [[exemptions.smol]]
@@ -544,7 +544,7 @@ version = "0.3.3"
 criteria = "safe-to-deploy"
 
 [[exemptions.tracing]]
-version = "0.1.44"
+version = "0.1.45"
 criteria = "safe-to-deploy"
 
 [[exemptions.tracing-core]]
@@ -556,7 +556,7 @@ version = "0.2.0"
 criteria = "safe-to-run"
 
 [[exemptions.tracing-subscriber]]
-version = "0.3.23"
+version = "0.3.24"
 criteria = "safe-to-run"
 
 [[exemptions.ulid]]
