@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0](https://github.com/apalis-dev/apalis-redis/releases/tag/v1.6.0)
+
 - *deps(deps)*: bump tokio from 1.54.2 to 1.55.0 ([#141](https://github.com/apalis-dev/apalis-redis/pull/141))
 ## [1.5.0](https://github.com/apalis-dev/apalis-redis/releases/tag/v1.5.0)
 
