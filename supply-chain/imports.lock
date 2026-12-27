@@ -64,3 +64,7 @@ audited_as = "1.3.0"
 [[unpublished.apalis-redis]]
 version = "1.5.0"
 audited_as = "1.4.0"
+
+[[unpublished.apalis-redis]]
+version = "1.6.0"
+audited_as = "1.5.0"
